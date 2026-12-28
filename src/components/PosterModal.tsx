@@ -1,6 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
-import { InvitationContent, Language, ORIGINAL_POSTER_URL } from '../data/invitationData';
+import {
+  InvitationContent,
+  Language,
+  ORIGINAL_POSTER_BACK_URL,
+  ORIGINAL_POSTER_URL,
+} from '../data/invitationData';
 
 interface PosterModalProps {
   open: boolean;
@@ -10,6 +15,7 @@ interface PosterModalProps {
 }
 
 export function PosterModal({ open, language, content, onClose }: PosterModalProps) {
+  const [side, setSide] = useState<'front' | 'back'>('front');
   const isTe = language === 'te';
 
   useEffect(() => {
@@ -27,7 +33,13 @@ export function PosterModal({ open, language, content, onClose }: PosterModalPro
     };
   }, [open, onClose]);
 
+  useEffect(() => {
+    if (open) setSide('front');
+  }, [open]);
+
   if (!open) return null;
+
+  const isFront = side === 'front';
 
   return (
     <div
@@ -59,14 +71,48 @@ export function PosterModal({ open, language, content, onClose }: PosterModalPro
           </button>
         </div>
 
+        {/* Front / Back pamphlet toggle */}
+        <div className="flex items-center justify-center gap-2 border-b border-[#c9a96e]/14 bg-[#07111c] px-4 py-2.5">
+          <button
+            type="button"
+            onClick={() => setSide('front')}
+            className={`rounded-full px-4 py-1.5 text-xs sm:text-sm transition-colors cursor-pointer ${
+              isTe ? 'font-te-body' : 'font-en-body'
+            } ${
+              isFront
+                ? 'bg-[#c9a96e] text-[#060e18] font-semibold'
+                : 'border border-[#c9a96e]/30 text-[#dcd4c6] hover:border-[#c9a96e]'
+            }`}
+          >
+            {content.posterModal.frontSide}
+          </button>
+          <button
+            type="button"
+            onClick={() => setSide('back')}
+            className={`rounded-full px-4 py-1.5 text-xs sm:text-sm transition-colors cursor-pointer ${
+              isTe ? 'font-te-body' : 'font-en-body'
+            } ${
+              !isFront
+                ? 'bg-[#c9a96e] text-[#060e18] font-semibold'
+                : 'border border-[#c9a96e]/30 text-[#dcd4c6] hover:border-[#c9a96e]'
+            }`}
+          >
+            {content.posterModal.backSide}
+          </button>
+        </div>
+
         <div className="overflow-y-auto bg-[#0a1420] p-4 sm:p-6 flex flex-col items-center">
           <img
-            src={ORIGINAL_POSTER_URL}
-            alt={content.posterModal.alt}
+            src={isFront ? ORIGINAL_POSTER_URL : ORIGINAL_POSTER_BACK_URL}
+            alt={isFront ? content.posterModal.alt : content.posterModal.altBack}
             referrerPolicy="no-referrer"
             className="w-full max-w-md rounded-lg bg-white shadow-xl"
           />
-          <p className={`mt-4 text-center text-xs sm:text-sm text-[#b7c2c4] ${isTe ? 'font-te-body' : 'font-en-body'}`}>
+          <p
+            className={`mt-4 text-center text-xs sm:text-sm text-[#b7c2c4] ${
+              isTe ? 'font-te-body' : 'font-en-body'
+            }`}
+          >
             {content.posterModal.caption}
           </p>
         </div>

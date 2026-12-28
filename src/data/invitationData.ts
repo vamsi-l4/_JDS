@@ -2,6 +2,8 @@ export type Language = 'te' | 'en';
 
 export const MAPS_URL = 'https://maps.app.goo.gl/5ek9vHBcrdAf8vGo7';
 export const ORIGINAL_POSTER_URL = '/assets/aistudio/image_0ea77f0e.png';
+export const ORIGINAL_POSTER_BACK_URL =
+  '/assets/aistudio/8d5b6f49-141c-4de1-a0e3-24498112f881_70f507f9.jpg';
 
 export interface ScriptureEntry {
   id: string;
@@ -73,6 +75,20 @@ export interface InvitationContent {
     title: string;
     caption: string;
     alt: string;
+    altBack: string;
+    frontSide: string;
+    backSide: string;
+  };
+  inviters: {
+    heading: string;
+    pastorLabel: string;
+    pastorName: string;
+    pastorPlace: string;
+    servantsLabel: string;
+    servantsNames: string;
+    membersLine: string;
+    cellLabel: string;
+    phones: Array<{ display: string; tel: string }>;
   };
   whatsappMessage: (shareUrl: string) => string;
 }
@@ -175,7 +191,24 @@ export const INVITATION_CONTENT: Record<Language, InvitationContent> = {
     posterModal: {
       title: 'అసలు ఆహ్వాన పత్రిక',
       caption: 'జీవముల గల దేవుని సంఘం వారిచే ముద్రించబడిన ఆహ్వాన పత్రిక',
-      alt: 'జీవముల గల దేవుని సంఘం - నూతన సంవత్సర ఆరాధన పండుగ ఆహ్వాన పత్రిక',
+      alt: 'జీవముల గల దేవుని సంఘం - నూతన సంవత్సర ఆరాధన పండుగ ఆహ్వాన పత్రిక (ముందు భాగం)',
+      altBack: 'జీవముల గల దేవుని సంఘం - ఆహ్వాన పత్రిక (వెనుక భాగం)',
+      frontSide: 'ముందు భాగం',
+      backSide: 'వెనుక భాగం',
+    },
+    inviters: {
+      heading: 'ప్రేమతో ఆహ్వానించు వారు...',
+      pastorLabel: 'ఆత్మీయ సేవకులు',
+      pastorName: 'కె.సమూయేలురాజు గారు,',
+      pastorPlace: 'రెడ్డిపల్లి',
+      servantsLabel: 'సంఘ సేవకులు',
+      servantsNames: 'స్టీఫెన్ (శ్రీను), శ్రీమతి బ్లెస్సి',
+      membersLine: 'సంఘ సభ్యులు మరియు విశ్వాసులు',
+      cellLabel: 'సెల్',
+      phones: [
+        { display: '94900 99470', tel: '+919490099470' },
+        { display: '90008 26904', tel: '+919000826904' },
+      ],
     },
     whatsappMessage: (shareUrl: string) =>
       `దేవుడు లోకమును ఎంతో ప్రేమించెను.\n\nజీవముల గల దేవుని సంఘం వారి నిర్వహించు\n*నూతన సంవత్సర ఆరాధన పండుగ*\n\nది. 02-01-2027 శనివారం | సా॥ 6 గం॥ల నుండి\nవాక్యోపదేశకులు: బ్రదర్. రాజేష్ కమల్ గారు, గుడివాడ.\nస్థలం: గున్నేపల్లి అగ్రహారం, సిద్ధార్థనగర్.\n\nఅందరికీ ఆహ్వానము · ప్రేమ విందు కలదు\n\nఆహ్వానం చూడండి:\n${shareUrl}\n\nలొకేషన్:\n${MAPS_URL}`,
@@ -277,7 +310,24 @@ export const INVITATION_CONTENT: Record<Language, InvitationContent> = {
     posterModal: {
       title: 'Original Printed Poster',
       caption: 'Original Telugu invitation card hosted by Jeevamula Gala Devuni Sangham',
-      alt: 'Original Telugu invitation poster for New Year Worship Celebration by Jeevamula Gala Devuni Sangham',
+      alt: 'Original Telugu invitation poster for New Year Worship Celebration (Front Side)',
+      altBack: 'Original Telugu invitation poster for New Year Worship Celebration (Back Side)',
+      frontSide: 'Front Side',
+      backSide: 'Back Side',
+    },
+    inviters: {
+      heading: 'With Love, Inviting You...',
+      pastorLabel: 'Spiritual Servants',
+      pastorName: 'K. Samuel Raju,',
+      pastorPlace: 'Reddipalli',
+      servantsLabel: 'Church Servants',
+      servantsNames: 'Stephen (Srinu), Mrs. Blessy',
+      membersLine: 'Church Members and Believers',
+      cellLabel: 'Cell',
+      phones: [
+        { display: '94900 99470', tel: '+919490099470' },
+        { display: '90008 26904', tel: '+919000826904' },
+      ],
     },
     whatsappMessage: (shareUrl: string) =>
       `God so loved the world.\n\nHosted by Jeevamula Gala Devuni Sangham\n*New Year Worship Celebration*\n\nSaturday, 02-01-2027 | From 6:00 PM onwards\nSpeaker: Brother Rajesh Kamal, Gudivada.\nVenue: Gunnepalli Agraharam, Siddharthanagar.\n\nEveryone is welcome · Love feast will be served\n\nView Invitation:\n${shareUrl}\n\nGoogle Maps:\n${MAPS_URL}`,

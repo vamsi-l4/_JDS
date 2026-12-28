@@ -402,6 +402,59 @@ export function ClosingInvitation({
             </span>
           </button>
         </div>
+
+        {/* Printed pamphlet closing box: ప్రేమతో ఆహ్వానించు వారు... */}
+        <div className="closing-item sanctuary-glass mx-auto mt-14 max-w-xl rounded-2xl border border-[#c9a96e]/38 px-5 sm:px-7 pt-5 pb-6 text-left">
+          <div className="mb-4 flex items-center gap-3">
+            <span aria-hidden="true" className="h-px flex-1 bg-[#c9a96e]/38" />
+            <p
+              className={`shrink-0 text-center text-sm sm:text-base font-medium text-[#dfc592] ${
+                isTe ? 'font-te-display' : 'font-en-display text-lg sm:text-xl tracking-wide'
+              }`}
+            >
+              {content.inviters.heading}
+            </p>
+            <span aria-hidden="true" className="h-px flex-1 bg-[#c9a96e]/38" />
+          </div>
+
+          <div className={`space-y-2.5 text-sm sm:text-[0.96rem] ${isTe ? 'font-te-body' : 'font-en-body'}`}>
+            <div className="grid grid-cols-[112px_12px_1fr] sm:grid-cols-[140px_14px_1fr] items-baseline gap-x-1">
+              <span className="text-[#d6ccbc]">{content.inviters.pastorLabel}</span>
+              <span className="text-[#c9a96e]">:</span>
+              <span className="text-[#f4efe6] leading-relaxed">
+                <strong className="font-semibold">{content.inviters.pastorName}</strong>{' '}
+                <span className="text-[#e2d8c8]">{content.inviters.pastorPlace}</span>
+              </span>
+            </div>
+
+            <div className="grid grid-cols-[112px_12px_1fr] sm:grid-cols-[140px_14px_1fr] items-baseline gap-x-1">
+              <span className="text-[#d6ccbc]">{content.inviters.servantsLabel}</span>
+              <span className="text-[#c9a96e]">:</span>
+              <span className="text-[#f4efe6] leading-relaxed">
+                <strong className="font-semibold block">{content.inviters.servantsNames}</strong>
+                <span className="text-[#e2d8c8] block mt-0.5">{content.inviters.membersLine}</span>
+              </span>
+            </div>
+
+            <div className="grid grid-cols-[112px_12px_1fr] sm:grid-cols-[140px_14px_1fr] items-baseline gap-x-1 pt-0.5">
+              <span className="text-[#d6ccbc]">{content.inviters.cellLabel}</span>
+              <span className="text-[#c9a96e]">:</span>
+              <span className="text-[#f4efe6] tabular-nums">
+                {content.inviters.phones.map((phone, idx) => (
+                  <span key={phone.tel}>
+                    <a
+                      href={`tel:${phone.tel}`}
+                      className="font-en-body font-medium tracking-wide hover:text-[#dfc592] transition-colors whitespace-nowrap"
+                    >
+                      {phone.display}
+                    </a>
+                    {idx === 0 ? <span className="text-[#c9a96e]">, </span> : <span>.</span>}
+                  </span>
+                ))}
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </footer>
   );
