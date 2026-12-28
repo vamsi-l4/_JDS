@@ -403,6 +403,63 @@
   animation: calligraphy-light-sweep 1750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Animated Venue & Directions stylized map preview */
+@keyframes route-dash-flow {
+  0% {
+    stroke-dashoffset: 64;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pin-float {
+  0%,
+  100% {
+    transform: translate(-50%, -92%) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -92%) translateY(-5px);
+  }
+}
+
+@keyframes pin-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes cta-gold-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.animate-route-flow {
+  animation: route-dash-flow 2.8s linear infinite;
+}
+
+.animate-pin-float {
+  animation: pin-float 2.6s ease-in-out infinite;
+}
+
+.animate-pin-ripple {
+  animation: pin-ripple 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-cta-sheen {
+  animation: cta-gold-sheen 4.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-scroll-breath,
   .animate-ken-burns,
@@ -413,7 +470,11 @@
   .butterfly-drift,
   .calligraphy-title-reveal,
   .calligraphy-sheen,
-  .animate-silk-flare {
+  .animate-silk-flare,
+  .animate-route-flow,
+  .animate-pin-float,
+  .animate-pin-ripple,
+  .animate-cta-sheen {
     animation: none !important;
   }
 

@@ -1,6 +1,6 @@
 export type Language = 'te' | 'en';
 
-export const MAPS_URL = 'https://maps.app.goo.gl/tSfiAd52JdiqhyAq9';
+export const MAPS_URL = 'https://maps.app.goo.gl/5ek9vHBcrdAf8vGo7';
 export const ORIGINAL_POSTER_URL = '/assets/aistudio/image_0ea77f0e.png';
 
 export interface ScriptureEntry {
@@ -57,6 +57,7 @@ export interface InvitationContent {
   };
   scriptures: ScriptureEntry[];
   actions: {
+    directionsTitle: string;
     openMaps: string;
     viewPoster: string;
     shareWhatsApp: string;
@@ -159,7 +160,8 @@ export const INVITATION_CONTENT: Record<Language, InvitationContent> = {
       },
     ],
     actions: {
-      openMaps: 'గూగుల్ మ్యాప్స్',
+      directionsTitle: 'స్థలం మరియు దారి',
+      openMaps: 'గూగుల్ మ్యాప్స్‌లో చూడండి',
       viewPoster: 'అసలు ఆహ్వాన పత్రిక',
       shareWhatsApp: 'వాట్సాప్‌లో పంచుకోండి',
       copyLink: 'లింక్ కాపీ చేయండి',
@@ -260,7 +262,8 @@ export const INVITATION_CONTENT: Record<Language, InvitationContent> = {
       },
     ],
     actions: {
-      openMaps: 'Google Maps',
+      directionsTitle: 'Venue & Directions',
+      openMaps: 'Open in Google Maps',
       viewPoster: 'Original Poster',
       shareWhatsApp: 'Share on WhatsApp',
       copyLink: 'Copy Invitation Link',
