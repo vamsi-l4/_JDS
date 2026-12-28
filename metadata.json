@@ -1,0 +1,6 @@
+{
+  "name": "Jeevamula Gala Devuni Sangham — Worship Invitation",
+  "description": "A bilingual cinematic prayer invitation for the New Year Worship Gathering hosted by Jeevamula Gala Devuni Sangham on 02-01-2027 at 6:00 PM, Gunnepalli Agraharam, Siddharthanagar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

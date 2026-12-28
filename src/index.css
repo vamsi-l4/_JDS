@@ -1,0 +1,446 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-deep: #060e18;
+  --color-navy-mid: #0a1826;
+  --color-teal-deep: #0c222b;
+  --color-teal-mist: #14323c;
+  --color-ivory: #f4efe6;
+  --color-ivory-soft: #dcd4c6;
+  --color-mist-text: #b7c2c4;
+  --color-gold: #c9a96e;
+  --color-gold-soft: #dfc592;
+  --color-gold-line: rgba(201, 169, 110, 0.28);
+
+  --font-display-en: "Cormorant Garamond", Georgia, serif;
+  --font-body-en: "DM Sans", system-ui, sans-serif;
+  --font-display-te: "Noto Serif Telugu", "Noto Sans Telugu", serif;
+  --font-body-te: "Noto Sans Telugu", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-navy-deep);
+    color: var(--color-ivory);
+    font-family: var(--font-body-en);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    background-color: var(--color-navy-deep);
+    color: var(--color-ivory);
+    overflow-x: hidden;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: rgba(201, 169, 110, 0.32);
+    color: #fbf7f0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+.font-en-display {
+  font-family: var(--font-display-en);
+}
+
+.font-en-body {
+  font-family: var(--font-body-en);
+}
+
+.font-te-display {
+  font-family: var(--font-display-te);
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-te-body {
+  font-family: var(--font-body-te);
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luminous frosted sanctuary glass over real photographic clouds */
+.sanctuary-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 19, 32, 0.56) 0%,
+    rgba(6, 15, 25, 0.48) 100%
+  );
+  border: 1px solid rgba(201, 169, 110, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 239, 230, 0.12),
+    0 24px 64px -22px rgba(2, 6, 14, 0.72);
+}
+
+/* Slow filmic Ken Burns drone drift for photographic sky plates */
+@keyframes ken-burns-drift {
+  0%,
+  100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-drift 32s ease-in-out infinite;
+}
+
+/* Gentle breathing motion for diagonal heavenly sunbeams */
+@keyframes sunbeams-breathe {
+  0%,
+  100% {
+    opacity: 0.46;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.72;
+    transform: translate3d(1.5%, 0.6%, 0);
+  }
+}
+
+.animate-sunbeams {
+  animation: sunbeams-breathe 18s ease-in-out infinite;
+}
+
+/* Subtle digit settle micro-motion on countdown tick */
+@keyframes digit-settle {
+  0% {
+    opacity: 0.45;
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.countdown-digit {
+  animation: digit-settle 340ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Gentle scroll-cue breathing arrow */
+@keyframes scroll-breath {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-breath {
+  animation: scroll-breath 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Minimal antique-gold soundwave bars for header audio toggle */
+@keyframes sound-bar-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.sound-bar {
+  transform-origin: bottom center;
+  animation: sound-bar-pulse 1.15s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Gentle continuous horizontal glides for side-profile white doves */
+@keyframes dove-glide-ltr {
+  0% {
+    transform: translate3d(-18vw, 4vh, 0) rotate(-2deg) scale(var(--dove-scale, 1));
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--dove-opacity, 0.9);
+  }
+  50% {
+    transform: translate3d(52vw, -3vh, 0) rotate(1.5deg) scale(calc(var(--dove-scale, 1) * 1.04));
+  }
+  90% {
+    opacity: var(--dove-opacity, 0.9);
+  }
+  100% {
+    transform: translate3d(118vw, -8vh, 0) rotate(-2deg) scale(var(--dove-scale, 1));
+    opacity: 0;
+  }
+}
+
+@keyframes dove-glide-rtl {
+  0% {
+    transform: translate3d(118vw, 3vh, 0) rotate(2deg) scale(var(--dove-scale, 1));
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--dove-opacity, 0.84);
+  }
+  50% {
+    transform: translate3d(48vw, -4vh, 0) rotate(-2deg) scale(calc(var(--dove-scale, 1) * 1.03));
+  }
+  90% {
+    opacity: var(--dove-opacity, 0.84);
+  }
+  100% {
+    transform: translate3d(-20vw, -9vh, 0) rotate(2deg) scale(var(--dove-scale, 1));
+    opacity: 0;
+  }
+}
+
+/* Graceful meandering flight paths for photorealistic butterflies */
+@keyframes butterfly-drift-a {
+  0% {
+    transform: translate3d(-8vw, 22vh, 0) rotate(24deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.92;
+  }
+  30% {
+    transform: translate3d(26vw, 6vh, 0) rotate(-14deg);
+  }
+  60% {
+    transform: translate3d(62vw, 18vh, 0) rotate(18deg);
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(110vw, -6vh, 0) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes butterfly-drift-b {
+  0% {
+    transform: translate3d(108vw, 14vh, 0) rotate(-28deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.88;
+  }
+  35% {
+    transform: translate3d(68vw, -2vh, 0) rotate(-42deg);
+  }
+  65% {
+    transform: translate3d(34vw, 22vh, 0) rotate(-12deg);
+  }
+  92% {
+    opacity: 0.86;
+  }
+  100% {
+    transform: translate3d(-10vw, 4vh, 0) rotate(-32deg);
+    opacity: 0;
+  }
+}
+
+@keyframes spark-fly {
+  0% {
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate3d(var(--tx), var(--ty), 0) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes burst-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.4);
+    opacity: 0;
+  }
+}
+
+@keyframes burst-bird-launch {
+  0% {
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(0.35);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate(-50%, -50%) translate3d(var(--bx), var(--by), 0) rotate(var(--brot, 0deg)) scale(var(--bscale, 1.05));
+    opacity: 0;
+  }
+}
+
+/* Parting silk curtain woven sheen texture */
+.silk-curtain-left {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 236, 194, 0.03) 0px,
+      rgba(255, 236, 194, 0.08) 18px,
+      rgba(2, 8, 16, 0.28) 38px,
+      rgba(201, 169, 110, 0.04) 58px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(4, 10, 18, 0.99) 0%,
+      rgba(10, 22, 34, 0.97) 58%,
+      rgba(22, 38, 52, 0.95) 92%,
+      rgba(42, 48, 50, 0.95) 100%
+    );
+  box-shadow: inset -24px 0 60px rgba(2, 6, 12, 0.72), inset -1px 0 0 rgba(223, 197, 146, 0.55);
+}
+
+.silk-curtain-right {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(201, 169, 110, 0.04) 0px,
+      rgba(2, 8, 16, 0.28) 20px,
+      rgba(255, 236, 194, 0.08) 40px,
+      rgba(255, 236, 194, 0.03) 58px
+    ),
+    linear-gradient(
+      270deg,
+      rgba(4, 10, 18, 0.99) 0%,
+      rgba(10, 22, 34, 0.97) 58%,
+      rgba(22, 38, 52, 0.95) 92%,
+      rgba(42, 48, 50, 0.95) 100%
+    );
+  box-shadow: inset 24px 0 60px rgba(2, 6, 12, 0.72), inset 1px 0 0 rgba(223, 197, 146, 0.55);
+}
+
+@keyframes silk-seam-flare {
+  0% {
+    opacity: 0.35;
+    transform: translateX(-50%) scaleX(0.6);
+  }
+  28% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(6.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(18);
+  }
+}
+
+.animate-silk-flare {
+  animation: silk-seam-flare 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Calligraphic left-to-right brush sweep reveal for opening title */
+@keyframes calligraphy-clip-reveal {
+  0% {
+    clip-path: inset(-14% 100% -18% 0%);
+    opacity: 0.15;
+    transform: translateY(8px);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(-14% 0% -18% 0%);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes calligraphy-light-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.calligraphy-title-pending {
+  clip-path: inset(-14% 100% -18% 0%);
+  opacity: 0.1;
+}
+
+.calligraphy-title-reveal {
+  animation: calligraphy-clip-reveal 1650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.calligraphy-sheen {
+  animation: calligraphy-light-sweep 1750ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-breath,
+  .animate-ken-burns,
+  .animate-sunbeams,
+  .sound-bar,
+  .countdown-digit,
+  .dove-glide,
+  .butterfly-drift,
+  .calligraphy-title-reveal,
+  .calligraphy-sheen,
+  .animate-silk-flare {
+    animation: none !important;
+  }
+
+  .calligraphy-title-pending {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Custom calm scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060e18;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 110, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 169, 110, 0.5);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
