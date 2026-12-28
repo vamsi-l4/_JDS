@@ -1,6 +1,6 @@
 export type Language = 'te' | 'en';
 
-export const MAPS_URL = 'https://maps.app.goo.gl/5ek9vHBcrdAf8vGo7';
+export const MAPS_URL = 'https://maps.app.goo.gl/kiit2tSawFAV3EAq6';
 export const ORIGINAL_POSTER_URL = '/assets/aistudio/image_0ea77f0e.png';
 export const ORIGINAL_POSTER_BACK_URL =
   '/assets/aistudio/8d5b6f49-141c-4de1-a0e3-24498112f881_70f507f9.jpg';

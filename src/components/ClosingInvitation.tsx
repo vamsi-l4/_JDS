@@ -19,6 +19,7 @@ import {
   MAPS_URL,
 } from '../data/invitationData';
 import { downloadCalendarIcs, getGoogleCalendarUrl } from '../utils/calendar';
+import { trackInteraction } from '../utils/analytics';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -171,6 +172,7 @@ export function ClosingInvitation({
               href={MAPS_URL}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackInteraction('maps', language)}
               aria-label={content.actions.openMaps}
               className="group relative block h-32 sm:h-[126px] w-full sm:w-[235px] shrink-0 overflow-hidden rounded-xl border border-[#dfc592]/45 bg-[#081928] shadow-[inset_0_0_24px_rgba(3,9,18,0.85)] transition-transform duration-300 hover:scale-[1.02]"
             >
@@ -273,6 +275,7 @@ export function ClosingInvitation({
             href={MAPS_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackInteraction('maps', language)}
             className="group relative mt-5 flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-full border border-[#fae6b5]/80 bg-gradient-to-b from-[#e8cd93] via-[#d4b26d] to-[#be964c] px-5 py-3.5 text-sm sm:text-[0.95rem] font-semibold text-[#060e18] shadow-[0_12px_32px_-8px_rgba(223,197,146,0.62)] transition-all duration-200 hover:brightness-105 active:scale-[0.985] min-h-[50px]"
           >
             <span
@@ -305,6 +308,7 @@ export function ClosingInvitation({
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackInteraction('share', language)}
             className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#c9a96e] px-5 py-3 text-sm font-medium text-[#060e18] hover:bg-[#dfc592] transition-colors whitespace-nowrap min-h-[46px]"
           >
             <Share2 className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -354,7 +358,10 @@ export function ClosingInvitation({
                   target="_blank"
                   rel="noopener noreferrer"
                   role="menuitem"
-                  onClick={() => setCalendarOpen(false)}
+                  onClick={() => {
+                    trackInteraction('calendar', language);
+                    setCalendarOpen(false);
+                  }}
                   className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs sm:text-sm text-[#f4efe6] hover:bg-[#c9a96e]/18 transition-colors"
                 >
                   <CalendarPlus className="h-3.5 w-3.5 text-[#c9a96e] shrink-0" aria-hidden="true" />
@@ -366,6 +373,7 @@ export function ClosingInvitation({
                   type="button"
                   role="menuitem"
                   onClick={() => {
+                    trackInteraction('calendar', language);
                     downloadCalendarIcs(language);
                     setCalendarOpen(false);
                   }}
@@ -444,6 +452,7 @@ export function ClosingInvitation({
                   <span key={phone.tel}>
                     <a
                       href={`tel:${phone.tel}`}
+                      onClick={() => trackInteraction('call', language)}
                       className="font-en-body font-medium tracking-wide hover:text-[#dfc592] transition-colors whitespace-nowrap"
                     >
                       {phone.display}

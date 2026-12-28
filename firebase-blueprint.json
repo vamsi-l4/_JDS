@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "AnalyticsSummary": {
+      "title": "AnalyticsSummary",
+      "description": "Single aggregate counters document tracking overall invitation engagement.",
+      "type": "object",
+      "properties": {
+        "totalVisits": { "type": "integer", "description": "Total invitation page visits" },
+        "uniqueVisitors": { "type": "integer", "description": "Distinct browsers opening the invitation" },
+        "invitationOpens": { "type": "integer", "description": "Clicks on Open Invitation curtain button" },
+        "whatsappShares": { "type": "integer", "description": "Clicks on Share on WhatsApp" },
+        "mapsClicks": { "type": "integer", "description": "Clicks on Google Maps card/button" },
+        "calendarSaves": { "type": "integer", "description": "Clicks on Google Calendar or ICS download" },
+        "posterViews": { "type": "integer", "description": "Opens of the Original Poster modal" },
+        "phoneCalls": { "type": "integer", "description": "Taps on contact telephone numbers" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of latest update" }
+      },
+      "required": [
+        "totalVisits",
+        "uniqueVisitors",
+        "invitationOpens",
+        "whatsappShares",
+        "mapsClicks",
+        "calendarSaves",
+        "posterViews",
+        "phoneCalls",
+        "updatedAt"
+      ]
+    },
+    "DailyStat": {
+      "title": "DailyStat",
+      "description": "Daily rolled-up invitation counts keyed by YYYY-MM-DD (IST).",
+      "type": "object",
+      "properties": {
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ISO calendar day key in Asia/Kolkata timezone"
+        },
+        "visits": { "type": "integer" },
+        "uniqueVisitors": { "type": "integer" },
+        "opens": { "type": "integer" },
+        "shares": { "type": "integer" },
+        "mapsClicks": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "dateKey",
+        "visits",
+        "uniqueVisitors",
+        "opens",
+        "shares",
+        "mapsClicks",
+        "updatedAt"
+      ]
+    },
+    "VisitLog": {
+      "title": "VisitLog",
+      "description": "Anonymous non-PII event log entry recorded when guests interact with the invitation.",
+      "type": "object",
+      "properties": {
+        "event": {
+          "type": "string",
+          "enum": ["visit", "open", "share", "maps", "calendar", "poster", "call"],
+          "maxLength": 16
+        },
+        "device": {
+          "type": "string",
+          "enum": ["mobile", "tablet", "desktop"],
+          "maxLength": 12
+        },
+        "language": {
+          "type": "string",
+          "enum": ["te", "en"],
+          "maxLength": 4
+        },
+        "isUnique": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["event", "device", "language", "isUnique", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/stats/summary": {
+      "schema": { "$ref": "#/entities/AnalyticsSummary" },
+      "description": "Aggregate counters read exclusively by the verified admin on /dashboard."
+    },
+    "/dailyStats/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyStat" },
+      "description": "Daily rolled-up metrics for trend display on /dashboard."
+    },
+    "/visitLogs/{logId}": {
+      "schema": { "$ref": "#/entities/VisitLog" },
+      "description": "Recent anonymous non-PII interaction entries."
+    }
+  }
+}

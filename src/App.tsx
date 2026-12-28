@@ -13,6 +13,8 @@ import { EventDetails } from './components/EventDetails';
 import { ScriptureJourney } from './components/ScriptureJourney';
 import { ClosingInvitation } from './components/ClosingInvitation';
 import { PosterModal } from './components/PosterModal';
+import { AdminDashboard } from './components/AdminDashboard';
+import { trackInteraction, trackVisitOncePerSession } from './utils/analytics';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,7 +26,19 @@ function getInitialLanguage(): Language {
   return stored === 'en' ? 'en' : 'te';
 }
 
+function isDashboardRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.location.pathname.replace(/\/+$/, '') === '/dashboard';
+}
+
 export default function App() {
+  if (isDashboardRoute()) {
+    return <AdminDashboard />;
+  }
+  return <InvitationExperience />;
+}
+
+function InvitationExperience() {
   const [language, setLanguage] = useState<Language>(getInitialLanguage);
   const [posterOpen, setPosterOpen] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(false);
@@ -62,6 +76,12 @@ export default function App() {
     const onChange = (event: MediaQueryListEvent) => setReducedMotion(event.matches);
     mediaQuery.addEventListener('change', onChange);
     return () => mediaQuery.removeEventListener('change', onChange);
+  }, []);
+
+  // Track real guest visits across devices once per session (zero impact on page load)
+  useEffect(() => {
+    trackVisitOncePerSession(language);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Gracefully pause ambient music when tab is hidden or unmounted
@@ -164,11 +184,12 @@ export default function App() {
   const handleOpenInvitation = useCallback(
     async (originX: number, originY: number) => {
       setInvitationOpened(true);
+      trackInteraction('open', language);
       triggerBurst(originX, originY, 'grand');
       const started = await ambientPlayer.start();
       if (started) setMusicPlaying(true);
     },
-    [triggerBurst]
+    [triggerBurst, language]
   );
 
   // Subtle celebratory burst when user taps open sky background
@@ -277,6 +298,7 @@ export default function App() {
           reducedMotion={reducedMotion}
           onReturnTop={handleReturnTop}
           onOpenPoster={() => {
+            trackInteraction('poster', language);
             triggerBurst(window.innerWidth / 2, window.innerHeight * 0.55, 'gentle');
             setPosterOpen(true);
           }}
