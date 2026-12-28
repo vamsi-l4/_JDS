@@ -403,7 +403,8 @@ export function AdminDashboard() {
               Invitation Visitor Insights
             </h1>
             <p className="mt-1 text-xs text-[#b7c2c4]">
-              Last updated: {summary.updatedAt ? formatIst(summary.updatedAt) : 'No visits recorded yet'}
+              Counting live visits on jds-invitation.vercel.app · Last updated:{' '}
+              {summary.updatedAt ? formatIst(summary.updatedAt) : 'No visits recorded yet'}
             </p>
           </div>
 

@@ -23,6 +23,18 @@ type DeviceType = 'mobile' | 'tablet' | 'desktop';
 
 const UNIQUE_STORAGE_KEY = 'jgds_visitor_seen_v1';
 const SESSION_VISIT_KEY = 'jgds_visit_counted_v1';
+const PRODUCTION_HOST = 'jds-invitation.vercel.app';
+
+/**
+ * Only record real visitor activity on the live production link
+ * (never on localhost, AI Studio previews, Vercel preview URLs, or /dashboard).
+ */
+function shouldTrackAnalytics(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (window.location.hostname.toLowerCase() !== PRODUCTION_HOST) return false;
+  if (window.location.pathname.replace(/\/+$/, '') === '/dashboard') return false;
+  return true;
+}
 
 function detectDevice(): DeviceType {
   if (typeof window === 'undefined') return 'desktop';
@@ -173,7 +185,7 @@ async function writeLog(
  * stay accurate, while never blocking or slowing the guest's invitation.
  */
 export function trackVisitOncePerSession(language: Language): void {
-  if (typeof window === 'undefined') return;
+  if (!shouldTrackAnalytics()) return;
   try {
     if (window.sessionStorage.getItem(SESSION_VISIT_KEY) === '1') return;
     window.sessionStorage.setItem(SESSION_VISIT_KEY, '1');
@@ -195,7 +207,7 @@ export function trackVisitOncePerSession(language: Language): void {
  * Records a guest interaction (open, share, maps, calendar, poster, call).
  */
 export function trackInteraction(event: Exclude<AnalyticsEventType, 'visit'>, language: Language): void {
-  if (typeof window === 'undefined') return;
+  if (!shouldTrackAnalytics()) return;
   const dateKey = getTodayIstKey();
 
   const summaryFields = {
